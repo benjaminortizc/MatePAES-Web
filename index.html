@@ -1,1 +1,747 @@
-<h1>MetaPAES Web</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>MetaPAES – App para la PAES de Matemáticas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f3f4ff;
+      --card-bg: #ffffff;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-subtle: #e5e7eb;
+      --accent: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #e0ebff 0, #f4f4ff 40%, #f9fafb 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 1.5rem 1rem 0.5rem;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.45);
+    }
+
+    .nav-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-dark);
+    }
+
+    .nav-cta {
+      border-radius: 999px;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      background: #fff;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 1rem auto 2.5rem;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--primary-dark);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-tag span {
+      background: #fff;
+      border-radius: 999px;
+      padding: 0.05rem 0.45rem;
+      font-size: 0.7rem;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 1.3rem;
+      max-width: 32rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 12px 25px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      color: var(--primary-dark);
+    }
+
+    .hero-right {
+      position: relative;
+      min-height: 260px;
+    }
+
+    .phone-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 230px;
+      max-width: 90%;
+      aspect-ratio: 9/19;
+      border-radius: 2rem;
+      background: #020617;
+      padding: 0.35rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.55);
+    }
+
+    .phone-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 1.6rem;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      padding: 0.85rem 0.8rem;
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.77rem;
+    }
+
+    .phone-top-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .phone-logo-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+    }
+
+    .phone-course-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.9rem;
+      padding: 0.55rem 0.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      margin-top: 0.6rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.2);
+      color: #bfdbfe;
+    }
+
+    .phone-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+    }
+
+    section {
+      margin-top: 2.5rem;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 40rem;
+    }
+
+    .features-grid {
+      margin-top: 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 1.2rem;
+      padding: 1.1rem 1rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #6b7280;
+      margin-bottom: 0.25rem;
+    }
+
+    .screens-grid {
+      margin-top: 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .screen-box {
+      background: var(--card-bg);
+      border-radius: 1.2rem;
+      padding: 0.9rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .screen-placeholder {
+      width: 100%;
+      aspect-ratio: 9/16;
+      border-radius: 0.9rem;
+      background: repeating-linear-gradient(
+        135deg,
+        #e5e7eb,
+        #e5e7eb 6px,
+        #f9fafb 6px,
+        #f9fafb 12px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .screen-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .screen-box p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.3rem;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border-radius: 0.9rem;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      padding: 0.7rem 0.8rem;
+      cursor: pointer;
+    }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .faq-a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      display: none;
+    }
+
+    .faq-item.active .faq-a {
+      display: block;
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(90deg);
+    }
+
+    .faq-toggle {
+      transition: transform 0.15s ease-out;
+      font-size: 1rem;
+      color: #9ca3af;
+    }
+
+    .faq-highlight {
+      background: rgba(34, 197, 94, 0.08);
+      border-radius: 0.9rem;
+      padding: 0.9rem 0.9rem;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      font-size: 0.88rem;
+      color: #166534;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+      background: #f9fafb;
+      margin-top: 2rem;
+    }
+
+    .anchor-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+      header {
+        padding-bottom: 0;
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-cta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        margin-top: 0.5rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-circle">M</div>
+        <span class="nav-title">MetaPAES</span>
+      </div>
+      <div class="nav-links">
+        <a href="#que-es">Qué es</a>
+        <a href="#caracteristicas">Características</a>
+        <a href="#pantallas">Pantallas</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <button class="nav-cta" onclick="scrollToSection('pantallas')">
+        Ver demo
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div>
+      <div class="hero-tag">
+        <span>Nuevo</span>
+        App de estudio para la PAES de Matemáticas
+      </div>
+      <h1>
+        Convierte el estudio de <span>Matemáticas</span><br />
+        en un progreso que sí se ve.
+      </h1>
+      <p class="hero-subtitle">
+        MetaPAES es una app pensada para estudiantes que se preparan
+        para la PAES de Matemáticas (M1 y M2), con niveles, ejercicios
+        tipo prueba y seguimiento del avance.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary"
+           href="https://github.com/benjaminortizc/MatePAES-Web"
+           target="_blank">
+          Ver código en GitHub
+        </a>
+        <button class="btn btn-secondary" onclick="scrollToSection('caracteristicas')">
+          Ver cómo funciona
+        </button>
+      </div>
+      <div class="hero-meta">
+        <span><strong>Foco:</strong> Matemáticas M1 y M2</span>
+        <span><strong>Ideal para:</strong> estudiantes PAES</span>
+        <span><strong>Modo:</strong> práctica guiada + ensayos</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="phone-card">
+        <div class="phone-frame">
+          <div class="phone-inner">
+            <div>
+              <div class="phone-top-logo">
+                <div class="phone-logo-dot"></div>
+                <div>
+                  <div style="font-size:0.78rem;">MetaPAES</div>
+                  <div style="font-size:0.7rem; opacity:0.75;">Tu camino a un puntaje alto</div>
+                </div>
+              </div>
+              <div class="phone-course-card">
+                <div class="pill">PAES Matemáticas</div>
+                <div style="margin-top:0.2rem; font-size:0.8rem;">
+                  Fundamentos de Matemáticas M1
+                </div>
+                <div style="font-size:0.72rem; opacity:0.85; margin-top:0.15rem;">
+                  Ejercicios guiados, ejemplos resueltos y práctica por nivel.
+                </div>
+              </div>
+              <div class="phone-course-card">
+                <div class="pill" style="background:rgba(34,197,94,0.18); color:#bbf7d0;">
+                  Ensayos PAES
+                </div>
+                <div style="margin-top:0.2rem; font-size:0.8rem;">
+                  Ensayos Matemáticas M2
+                </div>
+                <div style="font-size:0.72rem; opacity:0.85; margin-top:0.15rem;">
+                  Simula la prueba real y revisa tu rendimiento por eje.
+                </div>
+              </div>
+            </div>
+            <div class="phone-bottom">
+              <span>Progreso semanal: 65%</span>
+              <span>Sesión 4/7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="que-es">
+      <h2>¿Qué es MetaPAES?</h2>
+      <p class="section-subtitle">
+        MetaPAES es una app de apoyo para la preparación de la PAES de Matemáticas.
+        Su idea central es que el estudio sea más organizado, menos monótono y que
+        el estudiante pueda ver su progreso con claridad.
+      </p>
+    </section>
+
+    <section id="caracteristicas">
+      <h2>Características principales</h2>
+      <p class="section-subtitle">
+        La app se estructura en módulos, niveles y ejercicios similares a los de
+        la PAES, con un enfoque práctico.
+      </p>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="badge">Contenido</div>
+          <h3>Foco en Matemáticas M1 y M2</h3>
+          <p>
+            Los cursos y ejercicios están alineados con los ejes de la PAES:
+            álgebra, funciones, geometría, datos y azar, entre otros.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Experiencia</div>
+          <h3>Niveles y progreso visual</h3>
+          <p>
+            El estudiante avanza por niveles, desbloquea módulos y puede
+            visualizar cuánto ha avanzado en cada tema.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Práctica</div>
+          <h3>Ejercicios tipo PAES</h3>
+          <p>
+            Preguntas con alternativas, similares al formato oficial,
+            con la posibilidad de revisar la respuesta correcta y una breve explicación.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Interfaz</div>
+          <h3>Diseño simple e intuitivo</h3>
+          <p>
+            Pantalla de inicio clara, registro sencillo y navegación por cursos
+            pensada para que el estudiante encuentre rápido lo que necesita.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pantallas">
+      <h2>Pantallas de la app</h2>
+      <p class="section-subtitle">
+        Estas son las secciones clave de MetaPAES. Puedes reemplazar los
+        marcadores por capturas reales de tu diseño cuando las tengas listas.
+      </p>
+
+      <div class="screens-grid">
+        <div class="screen-box">
+          <div class="screen-placeholder">
+            Pantalla de inicio (splash)
+          </div>
+          <h3>Pantalla de bienvenida</h3>
+          <p>
+            Presenta el nombre de la app, el slogan y el botón para comenzar.
+            Es la primera impresión del estudiante al abrir MetaPAES.
+          </p>
+        </div>
+
+        <div class="screen-box">
+          <div class="screen-placeholder">
+            Crear cuenta
+          </div>
+          <h3>Registro de usuario</h3>
+          <p>
+            Permite crear una cuenta con correo o número de teléfono, y aceptar
+            los Términos y Condiciones. El objetivo es guardar el progreso
+            individual de cada estudiante.
+          </p>
+        </div>
+
+        <div class="screen-box">
+          <div class="screen-placeholder">
+            Cursos y módulos
+          </div>
+          <h3>Listado de cursos</h3>
+          <p>
+            Muestra cursos como “Fundamentos de Matemáticas PAES M1”,
+            “Ejercicios tipo PAES: Álgebra y Funciones” o “Ensayos M2”.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Preguntas frecuentes</h2>
+      <p class="section-subtitle">
+        Resumen rápido de las dudas típicas sobre el propósito y uso de MetaPAES.
+      </p>
+
+      <div class="faq-grid">
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>¿MetaPAES es una app real o un prototipo?</span>
+              <span class="faq-toggle">▶</span>
+            </div>
+            <div class="faq-a">
+              Actualmente MetaPAES se presenta como un prototipo de app educativa
+              para proyectos académicos, trabajos de clase o portfolio. La
+              estructura está pensada para poder evolucionar a una app real.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>¿Qué diferencia tiene con estudiar solo con guías?</span>
+              <span class="faq-toggle">▶</span>
+            </div>
+            <div class="faq-a">
+              En lugar de solo resolver guías sueltas, MetaPAES organiza el estudio
+              por niveles y módulos, muestra progreso y refuerza el hábito con
+              práctica constante y enfocada en el formato PAES.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>¿La app se enfoca solo en Matemáticas?</span>
+              <span class="faq-toggle">▶</span>
+            </div>
+            <div class="faq-a">
+              Sí, el foco principal de MetaPAES es la PAES de Matemáticas M1 y M2,
+              para entregar profundidad en un área en lugar de abarcar demasiadas
+              asignaturas sin especialización.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>¿Se puede usar para mostrar en una presentación o informe?</span>
+              <span class="faq-toggle">▶</span>
+            </div>
+            <div class="faq-a">
+              Sí. Esta página web y la descripción de la app están pensadas para
+              servir como apoyo visual en exposiciones, informes académicos o
+              como parte de un portafolio de proyectos.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-highlight">
+          <strong>Idea central del proyecto:</strong><br />
+          Crear una experiencia de estudio más motivadora para la PAES de Matemáticas,
+          combinando contenido alineado al temario oficial con una interfaz clara
+          y un seguimiento visible del progreso del estudiante.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> MetaPAES – Proyecto de apoyo para la PAES de Matemáticas.
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // FAQ interactivo
+    document.querySelectorAll(".faq-item").forEach(function (item) {
+      item.addEventListener("click", function () {
+        item.classList.toggle("active");
+      });
+    });
+
+    // Año dinámico
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
